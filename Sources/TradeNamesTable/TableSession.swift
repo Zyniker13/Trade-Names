@@ -17,11 +17,11 @@ public final class TableSession {
     }
 
     /// A trade name while a player is still building it.
-    public struct DraftName: Hashable, Sendable {
-        public var first: Int?
-        public var second: Int?
+    struct DraftName: Hashable, Sendable {
+        var first: Int?
+        var second: Int?
 
-        public subscript(word: Int) -> Int? {
+        subscript(word: Int) -> Int? {
             get { word == 0 ? first : second }
             set { if word == 0 { first = newValue } else { second = newValue } }
         }
@@ -41,7 +41,7 @@ public final class TableSession {
     public let catalog: Catalog
     public private(set) var game: Game
     public private(set) var stage: Stage = .reveal
-    public private(set) var draftNames: [DraftName] = []
+    private(set) var draftNames: [DraftName] = []
     public private(set) var activeSlot = Slot(name: 0, word: 0)
     public private(set) var draftGuesses: [Int: Guess] = [:]
     public private(set) var selectedLabel: Int?
@@ -160,6 +160,12 @@ public final class TableSession {
             if draft.second == tile { return Slot(name: name, word: 1) }
         }
         return nil
+    }
+
+    /// The tile in a slot, or nil if it is empty or the turn is over. A screen may still be drawing the slots of a
+    /// turn that has just been handed in.
+    public func tile(in slot: Slot) -> Int? {
+        draftNames.indices.contains(slot.name) ? draftNames[slot.name][slot.word] : nil
     }
 
     public func select(slot: Slot) {

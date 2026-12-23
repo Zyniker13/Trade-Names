@@ -35,6 +35,15 @@ import TradeNamesCore
         }
     }
 
+    /// A screen can draw a turn's slots once more after the turn is handed in.
+    @Test func slotsReadEmptyAfterTheTurn() throws {
+        let session = try session(people: 1, bots: 3, rounds: 1)
+        let slot = TableSession.Slot(name: 0, word: 1)
+        #expect(session.tile(in: slot) == nil)
+        try nameTurn(session)
+        #expect(session.tile(in: slot) == nil)
+    }
+
     @Test func aPartyPassesTheDeviceRound() throws {
         let session = try session(people: 3)
         for seat in 0..<3 {

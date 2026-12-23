@@ -13,17 +13,17 @@ struct NamingView: View {
         TurnLayout {
             VStack(spacing: 14) {
                 ForEach(view.secrets.indices, id: \.self) { secret in secretCard(secret) }
-                SectionTitle("The whole shelf")
-                ShelfView(
-                    view: view, caption: { place in view.secrets.contains { $0.color == place } ? "Yours" : nil },
-                    isChosen: { place in view.secrets.contains { $0.color == place } }, chipHeight: 76)
-            }
-        } trailing: {
-            VStack(spacing: 14) {
                 SectionTitle("Your words")
                 FlowLayout {
                     ForEach(view.rack, id: \.id) { word in tile(word) }
                 }
+            }
+        } trailing: {
+            VStack(spacing: 14) {
+                SectionTitle("The whole shelf")
+                ShelfView(
+                    view: view, caption: { place in view.secrets.contains { $0.color == place } ? "Yours" : nil },
+                    isChosen: { place in view.secrets.contains { $0.color == place } }, chipHeight: 76)
                 SectionTitle("The real names, without their color words")
                 RootSlips(
                     view: view, isChosen: { root in view.secrets.contains { $0.root == root } },
@@ -74,10 +74,10 @@ struct NamingView: View {
     }
 
     private func slot(_ slot: TableSession.Slot, prompt: String) -> some View {
-        let word = session.draftNames[slot.name][slot.word].map { session.catalog.tiles[$0].word }
+        let word = session.tile(in: slot).map { session.catalog.tiles[$0].word }
         let isActive = session.activeSlot == slot && !session.canSubmitNames
         return Button {
-            if let id = session.draftNames[slot.name][slot.word] {
+            if let id = session.tile(in: slot) {
                 session.tap(tile: id)
             } else {
                 session.select(slot: slot)

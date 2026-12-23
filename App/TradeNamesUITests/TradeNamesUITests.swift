@@ -15,6 +15,7 @@ final class TradeNamesUITests: XCTestCase {
         app.launch()
         picture("01 home")
         tap("home.new")
+        settle("setup.deal")
         picture("02 setup")
         tap("setup.deal")
         for round in 1...3 {
@@ -109,6 +110,14 @@ final class TradeNamesUITests: XCTestCase {
     private func tap(_ identifier: String) {
         waitFor(identifier)
         app.buttons[identifier].firstMatch.tap()
+    }
+
+    /// Waits for a sheet to finish sliding up.
+    private func settle(_ identifier: String) {
+        waitFor(identifier)
+        let button = app.buttons[identifier].firstMatch
+        var last = CGRect.null
+        while button.frame != last { last = button.frame }
     }
 
     private func waitFor(_ identifier: String) {
