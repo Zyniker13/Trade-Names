@@ -12,6 +12,9 @@ DEVICE=$(xcrun simctl list devices available | grep -E "^ +$FAMILY" | grep -vE '
 [ -n "$DEVICE" ] || { echo "test-app: no $FAMILY simulator" >&2; exit 1; }
 echo "test-app: $(xcrun simctl list devices available | grep "$DEVICE")"
 
+# A simulator that is still starting can take longer to open the app than the first test allows.
+xcrun simctl bootstatus "$DEVICE" -b >/dev/null
+
 rm -rf "$RESULT"
 mkdir -p .build
 # The filter must not hide how xcodebuild itself ended.
