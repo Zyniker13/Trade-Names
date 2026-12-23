@@ -13,15 +13,22 @@ DEVICE=$(xcrun simctl list devices available | grep -E "^ +$FAMILY" | grep -vE '
 echo "test-app: $(xcrun simctl list devices available | grep "$DEVICE")"
 
 rm -rf "$RESULT"
-status=0
+mkdir -p .build
+# The filter must not hide how xcodebuild itself ended.
+set +e
 xcodebuild test -project App/TradeNames.xcodeproj -scheme TradeNames -destination "id=$DEVICE" \
     -derivedDataPath .build/DerivedData -resultBundlePath "$RESULT" \
     SWIFT_TREAT_WARNINGS_AS_ERRORS=YES CODE_SIGNING_ALLOWED=NO 2>&1 | tee ".build/$FAMILY.log" |
-    grep -E 'error:|warning:|Test Case|Executed|\*\* ' || true
+    grep -E 'error:|warning:|Test Case|Executed|\*\* '
 status=${PIPESTATUS[0]}
+set -e
 
 mkdir -p ".build/screens/$FAMILY"
 if [ -d "$RESULT" ]; then
     xcrun xcresulttool export attachments --path "$RESULT" --output-path ".build/screens/$FAMILY"
+fi
+if [ "$status" -eq 0 ] && ! grep -qE 'Executed [1-9][0-9]* test' ".build/$FAMILY.log"; then
+    echo "test-app: no test ran" >&2
+    exit 1
 fi
 exit "$status"

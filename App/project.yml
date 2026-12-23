@@ -13,21 +13,12 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
-    # Opens the slot for a licensed name book when it is LICENSED_BOOK. It stays empty here; see
-    # docs/LICENSED_BOOK.md.
-    LICENSED_BOOK_FLAG: ""
-    SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(LICENSED_BOOK_FLAG)"
 targets:
   TradeNames:
     type: application
     supportedDestinations: [iOS]
     sources:
       - TradeNames
-      # Git ignores this folder. It exists only on a machine that builds with a licensed book.
-      - path: LicensedBook
-        type: folder
-        buildPhase: resources
-        optional: true
     dependencies:
       - package: TradeNamesPackage
         products: [TradeNamesCore, TradeNamesTable]

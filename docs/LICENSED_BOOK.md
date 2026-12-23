@@ -6,7 +6,7 @@ The game can use another company's color names, such as Pantone's, beside the pu
 
 All of these must be true, or the game offers only the public-domain book:
 
-1. The app is built with `LICENSED_BOOK_FLAG=LICENSED_BOOK`. This repository leaves it empty.
+1. The Xcode project is made from `App/project-licensed.yml`. The ordinary `App/project.yml` cannot open the slot.
 2. The build machine has a folder, `App/LicensedBook`, which Git ignores. It holds `grant.json`, `book.json`, and `words.json`.
 3. The three files agree with one another, and the book follows the marking rules below.
 4. The permission's last day, if it has one, has not passed.

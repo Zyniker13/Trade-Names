@@ -17,7 +17,7 @@ if git grep -nIE '(PANTONE|PMS)[®™]? *[0-9]{2,4}|[0-9]{2}-[0-9]{4} *(TCX|TPX|
     echo "check-licensed-data: a licensed color number is in a tracked file" >&2
     fail=1
 fi
-if grep -nE 'LICENSED_BOOK_FLAG: *"?[A-Za-z]' App/project.yml; then
+if grep -niE 'licensed' App/project.yml; then
     echo "check-licensed-data: the licensed slot is switched on in App/project.yml" >&2
     fail=1
 fi
