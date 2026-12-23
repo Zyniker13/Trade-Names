@@ -47,7 +47,9 @@ final class TradeNamesUITests: XCTestCase {
         waitFor("handoff.ready")
 
         tap("table.leave")
-        app.buttons["Leave"].allElementsBoundByIndex.last?.tap()
+        let leave = app.buttons.matching(NSPredicate(format: "label == 'Leave' AND identifier != 'table.leave'"))
+        XCTAssertTrue(leave.firstMatch.waitForExistence(timeout: 10))
+        leave.firstMatch.tap()
         tap("home.resume")
 
         tap("handoff.ready")
