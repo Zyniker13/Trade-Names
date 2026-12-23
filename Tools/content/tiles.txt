@@ -1,0 +1,228 @@
+# Word tiles: word | the color it calls to mind, or - | senses
+Orchard|8a9a3c|grows sweet
+Harbor|3f6f86|wet far work
+Attic|8a7358|old small
+Cathedral|6f6a78|church stone big
+Aviary|b7b44a|animal sky small
+Kennel|7a5a3a|animal
+Quarry|8f8a83|stone big work
+Velvet|5a1f3a|cloth soft noble
+Gauze|e8e0d0|cloth soft sick
+Ember|c4501e|hot burnt small
+Midnight|1f2347|night
+Noon|f0d468|hot sky
+Frost|d9e4e6|cold wet
+Pantry|c9a36a|kitchen sweet small
+Cellar|4a3a34|old drink night
+Apothecary|7f8f6a|lab sick old
+Laboratory|a9c0b8|lab sharp
+Regiment|5d6b3f|war big
+Parade|c23b3b|war music play
+Throne|8a1f3f|noble old big
+Passport|24416b|far paper
+Ledger|cdbf9a|paper old work
+Sermon|3a3a3f|church paper
+Lullaby|c7b8d6|music soft night small
+Trumpet|d8a23a|music metal war
+Fever|d9534a|sick hot
+Tonic|a8c37a|sick drink lab
+Vintage|6b1f33|drink old sweet
+Teacup|c9b48f|drink small art
+Bog|5a5a3a|wet grows cold
+Petal|e7a6b8|grows soft small
+Thorn|5b6b3a|grows sharp
+Bark|6a4a33|grows old animal
+Feather|b9b6b0|animal soft sky
+Fang|e9e2cc|animal sharp
+Whale|54636d|animal big wet
+Tusk|efe6d0|animal old noble
+Puddle|7d8a90|wet small
+Tide|4f8f94|wet big
+Desert|d9b27a|hot far big
+Glacier|b9d6df|cold big far
+Bonfire|d8641e|burnt hot big night
+Toast|a8743f|burnt kitchen small
+Rust|9a4a24|old metal wet
+Satin|d9b6c4|cloth noble soft
+Burlap|b0935f|cloth old work
+Uniform|3a4a6b|cloth war work
+Letter|efe8d6|paper far small
+Jewel|1f8f6a|jewel noble small
+Pebble|a39c92|stone small
+Cliff|8d7f6f|stone big sharp
+Candy|ea6a93|sweet small
+Honeycomb|d99a2b|sweet animal
+Thunder|4a5162|sky wet big music
+Sunrise|eab59a|sky soft hot
+Dusk|75608c|sky night soft
+Foreign|-|far
+Little|-|small
+Grand|-|big noble
+Ancient|-|old
+Tender|-|soft
+Bitter|-|sharp drink sick
+Wild|-|grows animal
+Drowned|4a6a6a|wet night
+Scorched|6e3a22|burnt hot
+Holy|-|church
+December|cfd8dc|cold
+Traveling|-|far
+Sour|c3c43c|sharp sweet
+Copper|b5653a|metal hot
+Silver|c4c7cb|metal noble jewel
+Brass|c2a04a|metal music
+Tin|a8adb0|metal small
+Anvil|4d4f54|metal work big
+Coal|2b2b2d|burnt stone work
+Soot|38363a|burnt night
+Ash|a7a4a0|burnt soft
+Lantern|e8b64c|night hot small
+Candle|f1dca0|church burnt small
+Shadow|45434c|night soft
+Moonlit|a9b4cc|night sky
+Fog|c6cacb|wet sky soft
+Drizzle|93a3ad|wet sky small
+Swamp|55603c|wet grows sick
+Lagoon|3fa39b|wet far hot
+Ocean|1f5a7a|wet big far
+Creek|7b9a8a|wet small
+Pond|5f7d5a|wet small animal
+Fountain|a7cdd3|wet noble art
+Sail|ece7da|wet cloth far
+Anchor|3b4650|wet metal
+Pirate|2f2a2c|wet war far
+Mermaid|4fae9f|wet animal music
+Oyster|b8b3a7|wet animal jewel
+Lobster|c8412c|wet animal kitchen
+Trout|9a9a86|wet animal cold
+Toad|77743f|wet animal
+Beetle|2f4a3a|animal small
+Moth|b5a68c|animal cloth night small
+Canary|f2dc4e|animal music small
+Raven|26262e|animal night sky
+Flamingo|f08fa0|animal wet
+Fox|c5642c|animal sharp
+Wolf|7c7c7c|animal night cold
+Camel|c19a6b|animal far hot
+Elephant|8b8a89|animal big
+Pony|8f6a48|animal small play
+Saddle|80512e|animal work
+Saffron|e39b1f|kitchen far noble hot
+Pepper|3b3632|kitchen sharp hot
+Butter|f3df92|kitchen soft
+Syrup|7a3f1c|kitchen sweet
+Vinegar|b98a4a|kitchen sharp
+Caramel|b8732f|kitchen sweet burnt
+Biscuit|d8b27c|kitchen sweet small
+Salad|8db24c|kitchen grows cold
+Pickle|7a8a35|kitchen sharp
+Mint|a5dcc0|kitchen cold grows
+Garden|5f8f4a|grows soft
+Jungle|2f5f35|grows big far hot
+Hedge|46653b|grows old
+Clover|5c9a4d|grows small sweet
+Harvest|d3a03c|grows work kitchen
+Autumn|b9622b|grows old
+Spring|b6d67a|grows cold
+Bouquet|d987a5|grows sweet noble
+Vineyard|6d5a6e|grows drink
+Tavern|7a4f2c|drink old night
+Champagne|efdcae|drink noble play
+Cider|c98a35|drink sweet
+Espresso|3a2519|drink hot sharp
+Lemonade|f3e57c|drink sweet cold
+Ballroom|d8b8b0|music noble play
+Opera|7a1a2a|music noble
+Waltz|c9c2dd|music soft far
+Drum|94633d|music war
+Fiddle|9a5524|music play
+Choir|e3dcc8|church music
+Monk|6b5039|church old drink
+Chapel|d5cfc1|church small stone
+Angel|f2ecdf|church sky soft
+Bishopric|5b2a5e|church noble
+Pilgrim|5d564c|church far
+Emperor|5a2a72|noble big war
+Duchess|b48aa8|noble soft
+Crown|dcb13b|noble jewel metal
+Castle|87827a|stone noble war old
+Marble|e4e1da|stone art noble
+Pyramid|d0aa6a|stone old far big
+Cavern|4b4640|stone night big
+Gravel|96908a|stone small work
+Cobblestone|77726c|stone old
+Tomb|5e5a55|stone old night church
+Ghost|e6e8ec|night cold old
+Bandage|eee2cf|cloth sick
+Blister|d98a80|sick hot burnt
+Poison|6f9a2f|sick sharp lab
+Bruise|5b4a70|sick
+Doctor|e9efee|sick lab
+Ointment|d9cf9f|sick soft
+Alchemy|8a7a2f|lab old metal
+Acid|c4dc3a|lab sharp
+Gunpowder|45433f|war burnt
+Cannon|3f4245|war metal big
+Medal|c9a13f|war metal noble
+Trench|6a5c43|war wet
+Musket|5d4632|war old
+Flannel|8c5a50|cloth soft
+Denim|3f5a80|cloth work
+Lace|f0ebe0|cloth noble small
+Ribbon|cf4f6f|cloth small play
+Carpet|8a3a35|cloth far soft
+Curtain|7f3646|cloth night
+Leather|6f4426|cloth animal work
+Parchment|e6d6ae|paper old
+Postcard|7fb0cc|paper far small
+Newspaper|cfcbc0|paper work
+Library|6a4a34|paper old
+Homework|e8eaf0|paper work small
+Chalk|f0efea|paper stone soft
+Portrait|7a5a48|art noble
+Potter|b0714c|art work stone
+Easel|c2a67e|art work
+Mosaic|4f8a9a|art small stone
+Museum|d2ccc0|art old big
+Carnival|e2622f|play music
+Marbles|5a8fb8|play small sharp
+Trophy|cfa83a|play metal noble
+Toybox|d9473f|play small
+Holiday|3f9fc0|play far
+Railway|4a4440|work metal far
+Factory|7b7470|work metal big
+Sawdust|dcbc88|work grows
+Workshop|94744e|work small
+Comet|dfe6f0|sky far cold
+Balloon|e0483f|sky play soft
+Eclipse|2a2430|sky night
+Blizzard|e8eef2|cold sky big
+Icicle|cfe4ec|cold sharp
+Polar|e3ecef|cold far
+Tropical|2fae8a|hot far grows
+Furnace|c0421c|hot burnt metal
+Summer|f4c93e|hot sky
+Needle|b4b8bc|sharp metal cloth small
+Razor|a9b3b8|sharp metal
+Nettle|6b8a3c|sharp grows
+Whisper|dcd6de|soft small
+Pillow|efe9e2|soft cloth night
+Giant|-|big
+Tiny|-|small
+Noble|-|noble
+Hidden|-|night small
+Forgotten|-|old
+Enchanted|-|night jewel
+Lost|-|far old
+Broken|-|sharp old
+Precious|-|jewel noble
+Musical|-|music
+Winged|-|sky animal
+Baked|-|burnt kitchen
+Painted|-|art
+Marching|-|war work
+Floating|-|wet sky
+Sleepy|-|night soft
+Prickly|-|sharp grows
+Woven|-|cloth
+Imported|-|far work

@@ -1,0 +1,242 @@
+# Real names the game deals: root | senses | what it is (never a color word)
+Absinthe|grows drink sharp sick|A bitter spirit made with wormwood
+Aconite|grows sick sharp|Monkshood, a poisonous garden flower
+Amaranth|grows old kitchen|A flower said never to fade, also grown for grain
+Asphodel|grows old church night|The flower of the Greek land of the dead
+Aster|grows small sky|A daisy whose name means star
+Begonia|grows small soft|A potted plant for shady porches
+Bittersweet|grows sharp sweet|A climbing vine with bright berries
+Buckthorn|grows sharp sick|A thorny shrub, once a strong medicine
+Campanula|grows music small|The bellflower
+Cedar|grows big old church|A fragrant timber tree
+Chestnut|grows hot sweet|A nut roasted on winter streets
+Chicory|grows drink sharp|A roadside flower whose root stretches coffee
+Cornflower|grows small soft|A wildflower of grain fields
+Dahlia|grows noble big|A showy garden flower from Mexico
+Daphne|grows old sweet|A nymph who turned into a laurel tree
+Elm|grows big old|A tall shade tree
+Forest|grows big night|A great many trees
+Forget-me-not|grows small soft paper|A tiny flower for remembrance
+Gentian|grows cold drink sharp|A mountain flower used in bitters
+Geranium|grows small|A window-box flower
+Grass|grows soft big|What a lawn is made of
+Hazel|grows small old|A nut tree, and a wood for wands
+Hellebore|grows cold sick|The Christmas rose, a poisonous winter flower
+Hyacinth|grows sweet old|A strongly scented spring bulb
+Hydrangea|grows wet big|A thirsty shrub with huge flower heads
+Hyssop|grows church sharp|A holy herb of the Bible
+Ivy|grows old stone|A vine that climbs old walls
+Leaf|grows small soft|One of many on a tree
+Lichen|grows old stone|A crust that grows on rocks
+Lily|grows church soft noble|A stately flower of Easter
+Mahogany|grows far noble work|A tropical wood for fine furniture
+Mallow|grows wet soft sweet|A marsh plant that gave us a campfire sweet
+Marguerite|grows small|A daisy with a French woman's name
+Meadow|grows big soft|A field of wild hay
+Myrtle|grows old noble|A shrub worn in Roman wedding wreaths
+Pansy|grows small soft|A garden flower that seems to have a face
+Petunia|grows small music|A trumpet-shaped summer flower
+Primrose|grows small cold|One of the first flowers of spring
+Reed|grows wet music|A tall marsh grass, and part of an oboe
+Shamrock|grows small church far|Saint Patrick's three-leaved plant
+Sorghum|grows sweet kitchen hot|A grain pressed for syrup
+Straw|grows hot paper|What is left when the grain is gone
+Verbena|grows sharp sweet|A garden herb used in teas and soaps
+Walnut|grows kitchen old|A nut with a wrinkled heart
+Wistaria|grows far soft|A climbing vine with hanging flowers
+Yew|grows church old|The tree of English churchyards
+Aniline|lab sharp work|The first coal-tar dye chemical
+Anthracene|lab burnt|A chemical distilled from coal tar
+Madder|grows cloth old|A root boiled to dye cloth
+Magenta|war far|A battle of 1859 in northern Italy
+Methyl|lab drink sharp|A chemist's kind of alcohol
+Naphthalene|lab cloth sharp|The chemical in mothballs
+Alice|noble small|President Roosevelt's daughter
+Argus|old big night animal|A giant of Greek myth with a hundred eyes
+Army|war big|Soldiers by the thousand
+Bishop's|church noble|Belonging to a high churchman
+Cadet|war small|A student officer
+Colonial|far old|From the days of settlers
+Cossack|war animal far|A horseman of the steppe
+Court|noble paper|Where a king, or a judge, sits
+Dauphin's|noble small|Belonging to the heir of France
+Diva|music noble|The star of the opera
+Empire|big noble war|Many lands under one crown
+Gendarme|war far|A French policeman
+Gobelin|cloth art noble|The royal tapestry works of Paris
+Kaiser|war noble|The German emperor
+King's|noble big|Belonging to the crown
+Medici|noble old art|The banking family that ruled Florence
+Mikado|noble far music|The emperor in a comic opera
+Navy|war wet big|Warships and their crews
+Puritan|church cold old|A stern churchgoer of early New England
+Quaker|church soft|A member of the plain and peaceful Friends
+Royal|noble big|Fit for a monarch
+Sailor|wet work far|One who works a ship
+Urania|sky old music|The Greek muse of the stars
+Vandyke|art old noble cloth|A Flemish painter of lace collars and pointed beards
+Veronese|art old|A Venetian painter of great feasts
+Victoria|noble big old|The queen of a long reign
+Wedgewood|art drink|English pottery with raised figures
+Amber|jewel old grows|Fossil tree sap with insects inside
+Amethyst|jewel noble drink|A gem said to prevent drunkenness
+Azurite|stone art|A copper ore ground for paint
+Beryl|jewel stone|A family of gems that grow as long crystals
+Brick|stone burnt work|Baked blocks for a wall
+Cadmium|metal lab art|A metal in batteries and artists' paint
+Carnelian|jewel stone old|A stone carved for ancient seal rings
+Chalcedony|jewel stone soft|A waxy quartz
+Chromium|metal sharp work|The metal that shines on old bumpers
+Clay|stone wet art|Earth for the potter's wheel
+Cobalt|metal lab sick|A metal named for a troublesome mine goblin
+Emerald|jewel noble sharp|A gem of the first rank
+Garnet|jewel small|The birthstone of January
+Glass|sharp hot drink|Sand melted until it is clear
+Iron|metal war big|The metal of anvils, nails, and railways
+Jade|jewel far noble|The treasured carving stone of China
+Jasper|stone jewel old|A stone in the breastplate of a high priest
+Lime|stone burnt work|Burnt limestone for mortar and whitewash
+Malachite|stone jewel noble|A banded copper stone for Russian palaces
+Nickel|metal small|A metal, and a five-cent coin
+Plumbago|stone paper|The old word for pencil lead
+Pyrite|metal stone burnt|Fool's gold
+Serpentine|stone animal|A stone that looks like snakeskin
+Slate|stone paper|A roofing stone that split into school tablets
+Sulphur|burnt hot sick|Brimstone
+Terra Cotta|burnt art stone|Baked earth for flowerpots
+Turquoise|jewel far stone|A gem that came to Europe through Turkey
+Ultramarine|jewel far art wet|A paint from lapis lazuli, from beyond the sea
+Verdigris|metal old sick|The crust on weathered copper
+Zinc|metal work wet|A metal that keeps buckets from rusting
+American|far big|From the New World
+Antwerp|far jewel wet|The Belgian port of diamonds
+Argyle|far cloth|A Scottish clan and a diamond-patterned sock
+Berlin|far big music|The capital of Prussia
+Biscay|far wet big|A stormy bay between France and Spain
+Bordeaux|far drink|A French port of vineyards
+Brazil|far grows hot|A country named for a dyer's wood
+Brussels|far cloth|A capital of lace and carpets
+Capri|far wet hot|An island of sea caves near Naples
+China|far drink art|A country, and a teacup's material
+Chinese|far old|From the land of the Great Wall
+Congo|far wet big hot|A great river of central Africa
+Corinthian|old stone noble|The leafiest order of Greek columns
+Danube|far wet music|The river of a famous waltz
+Delft|far art small|A Dutch town of painted tiles
+Dresden|far art small|A German town of porcelain figurines
+Dutch|far wet|From the land of canals and windmills
+English|far wet drink|From the land of rain and afternoon tea
+Eton|paper noble small|A boarding school for England's rich
+Etruscan|old art stone|From the people of Italy before Rome
+French|far kitchen noble|From the land of the baguette
+Hessian|war cloth|A hired German soldier, and a sackcloth
+Indian|far hot big|From a land of monsoons and tigers
+Italian|far music kitchen|From a boot-shaped country
+Japan|far art|A country of islands, and a glossy lacquer
+Killarney|far wet|A lake district in Ireland
+Lyons|far cloth|The French city of silk weavers
+Morocco|far hot animal|A North African country known for fine leather
+Naples|far hot kitchen|An Italian city below a volcano
+Neva|far cold wet|The river of St. Petersburg
+Niagara|wet big far|A thunderous waterfall
+Nile|far wet old|The river of the pharaohs
+Olympic|old big sky play|Of the gods' mountain, or the games
+Oriental|far old|From the East, in an old word
+Paris|far noble cloth|The capital of fashion
+Persian|far cloth animal|From a land of carpets and long-haired cats
+Pompeian|old burnt art|From a city buried by a volcano
+Prussian|war cold|From a kingdom famous for its army
+Roman|old war stone|From the empire of roads and legions
+Russian|far cold big|From the land of the tsars
+Sorrento|far hot grows|An Italian cliff town of citrus groves
+Sudan|far hot big|A desert country south of Egypt
+Tiber|old wet|The river of Rome
+Tyrian|old noble wet|From the port that dyed robes for emperors
+Venetian|wet noble art|From a city of canals and masks
+Venice|wet far noble|A city with gondolas for taxis
+Verona|far old music|The city of Romeo and Juliet
+Windsor|noble big stone|An English castle and its royal family
+Yale|paper noble play|A university in Connecticut
+Antique|old noble|Worth more for its age
+Bottle|drink small|It holds a drink, or a message
+Cameo|jewel small art|A tiny portrait carved in a brooch
+Cartridge|war paper burnt|It holds the powder and the shot
+Dawn|sky small|The start of the day
+Dragon's-blood|grows hot animal|A tree resin with a monster's name
+Flame Scarlet|burnt hot|As hot as a fire
+Invisible|small cold night|It cannot be seen
+Marine|wet war|Of the sea
+Medal Bronze|metal war play|What third place wins
+Mummy|old cloth night|A wrapped body from an Egyptian tomb
+Night|night sky|When the owls are out
+Old Gold|metal noble old|A treasure that has lost its shine
+Picnic|play kitchen hot|Lunch on a blanket
+Porcelain|art drink small|Fine pottery for plates and dolls
+Sea|wet big|What covers most of the planet
+Seafoam|wet soft|What a wave leaves on the sand
+Sky|sky big|What is overhead
+Smoke|burnt soft|Where there is this, there is fire
+Snuff|sharp noble sick|Powdered tobacco for the nose
+Storm|sky wet big|Thunder and lightning
+Wall|stone big work|It keeps the roof up
+Water|wet drink|What comes from the tap
+Wax|soft burnt church|What candles are made of
+Winter|cold sky|The season of snow
+Wood|grows work burnt|What a carpenter works
+Apple|grows kitchen sweet|One a day keeps the doctor away
+Apricot|grows sweet soft|A small stone fruit, often dried
+Cacao|far kitchen sharp|The bean behind a famous candy
+Carrot|grows kitchen sharp|A root that rabbits love
+Chartreuse|drink church|A liqueur made by silent monks
+Chocolate|sweet drink kitchen|A candy, or a hot drink
+Cinnamon|hot far kitchen|A curled bark for buns
+Claret|drink noble|An Englishman's name for a French wine
+Clove|sharp hot kitchen|A nail-shaped spice stuck in a ham
+Cream|soft kitchen animal|It rises to the top of the milk
+Cress|grows wet sharp|A peppery leaf in tea sandwiches
+Endive|grows kitchen sharp|A bitter salad leaf
+Grape|grows drink small|Fruit for the winepress
+Grenadine|drink sweet|A syrup for cocktails
+Honey|sweet animal kitchen|What bees make
+Lemon|sharp kitchen grows|A sour fruit
+Lettuce|grows kitchen cold|Most of a salad
+Maize|grows kitchen far|Corn, by its older name
+Mulberry|grows cloth sweet|A berry whose leaves feed silkworms
+Mustard|hot sharp kitchen|What goes on a hot dog
+Oil|kitchen soft burnt|It dresses salads and lights lamps
+Onion-skin|paper kitchen sharp|A papery peel, and a thin writing paper
+Pea|grows small kitchen|It kept a princess awake
+Peach|grows sweet soft|A fuzzy fruit
+Pecan|grows kitchen sweet|A nut for a Southern pie
+Pistachio|small kitchen far|A nut in a half-open shell
+Plum|sweet noble|A fruit, and the best kind of job
+Pomegranate|grows old sweet|A fruit of many seeds that trapped Persephone
+Prune|old sweet sick|A dried fruit for regular people
+Raisin|old small sweet|A dried fruit in a small box
+Sage|grows old kitchen|A stuffing herb, and a wise person
+Spinach|grows kitchen war|What made Popeye strong
+Strawberry|sweet small grows|A fruit with its seeds outside
+Tea|drink far|What is poured at four o'clock
+Bone|animal church old|What a dog buries
+Castor|animal wet cloth|A beaver, and the hat made from its fur
+Chamois|animal soft cloth|A mountain goat, and a polishing cloth
+Coral|animal wet jewel|A reef builder
+Duck|animal wet|It quacks
+Fawn|animal small soft|A young deer
+Gull|animal wet sky|It steals fries at the beach
+Ivory|animal noble music|What piano keys were made of
+Jay|animal sky sharp|A loud, bold garden bird
+Liver|animal sick kitchen|The organ served with onions
+Mouse|animal small|It runs up the clock
+Ox-blood|animal war hot|It comes from cattle
+Parrot|animal sky far|It talks back
+Peacock|animal noble big|A bird that shows off its tail
+Pearl|jewel wet small|An oyster's treasure
+Salmon|animal wet cold|A fish that swims home upstream
+Seal|animal wet cold|It barks and claps, and shuts envelopes
+Seashell|wet small|Hold it to your ear
+Sepia|animal wet paper old|The ink of the cuttlefish
+Shrimp|animal wet small|A tiny shellfish for a cocktail
+Taupe|animal small night|The French word for a mole
+Turtle|animal old wet|It carries its house
+Warbler|animal music sky|A small singing bird
