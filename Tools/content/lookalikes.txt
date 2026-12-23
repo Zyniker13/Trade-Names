@@ -1,0 +1,35 @@
+# Real names that should never share a shelf, because one good clue fits both equally well
+China|Chinese
+Oriental|Chinese|China|Japan|Mikado
+Venice|Venetian
+King's|Royal|Victoria|Empire|Windsor|Kaiser
+Roman|Tiber|Etruscan|Pompeian
+Bordeaux|Claret|Grape
+Raisin|Prune|Grape|Plum
+Sea|Marine|Seafoam|Water
+Navy|Sailor|Marine
+Army|Cadet
+Slate|Plumbago
+Pearl|Seashell|Coral
+Porcelain|Delft|Dresden|China|Wedgewood
+Emerald|Jade|Beryl|Garnet|Amethyst
+Forest|Wood|Leaf|Elm
+Peach|Apricot
+Dawn|Sky
+Antique|Old Gold
+Smoke|Flame Scarlet
+Grass|Meadow
+Bishop's|Puritan|Quaker
+French|Paris
+Veronese|Verona|Vandyke
+Italian|Naples|Capri|Sorrento
+Terra Cotta|Clay|Brick
+Hazel|Walnut|Chestnut|Pecan
+Petunia|Pansy|Begonia|Geranium|Aster|Marguerite|Cornflower
+Cadmium|Chromium|Zinc|Nickel|Cobalt
+Gull|Duck
+Chocolate|Cacao
+Aniline|Anthracene|Methyl|Naphthalene
+Lettuce|Spinach|Endive|Cress
+Dutch|Delft
+Medici|Vandyke

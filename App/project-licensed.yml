@@ -1,0 +1,14 @@
+# The app with the slot for a licensed name book open. Use it only on a private machine that has the
+# permission and the book: xcodegen generate --spec project-licensed.yml. See docs/LICENSED_BOOK.md.
+include:
+  - project.yml
+targets:
+  TradeNames:
+    sources:
+      # Git ignores this folder.
+      - path: LicensedBook
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) LICENSED_BOOK"

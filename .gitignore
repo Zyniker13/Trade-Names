@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+DerivedData/
+*.xcodeproj
+*.xcresult
+xcuserdata/
+/App/TradeNames/Info.plist
+
+# A licensed name book never belongs in this repository. See docs/LICENSED_BOOK.md.
+/App/LicensedBook/
