@@ -97,6 +97,8 @@ final class TradeNamesUITests: XCTestCase {
     /// Matches the first label to the first color and real name that are free, then hands in with blanks.
     private func matchLabels(pictureName: String?) {
         waitFor("guessing.submit")
+        // Only a narrow screen has the arrows.
+        if app.buttons["chevron.right"].exists { reach(app.buttons["chevron.right"]) }
         let colors = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'shelf.' AND enabled == YES"))
         reach(colors.firstMatch)
         reach(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'root.'")).firstMatch)

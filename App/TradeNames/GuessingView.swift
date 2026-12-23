@@ -5,6 +5,7 @@ import TradeNamesTable
 /// A player matches each trade name to a color and to a real name.
 struct GuessingView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let session: TableSession
     let view: SeatView
     @State private var lookedUp: Int?
@@ -20,6 +21,8 @@ struct GuessingView: View {
             }
         } trailing: {
             VStack(spacing: 14) {
+                // On a narrow screen the list of names scrolls away, so the one in hand comes along.
+                if sizeClass != .regular && view.labels.count > 1 { stepper }
                 SectionTitle("Which color does \(chosenName) show?")
                 ShelfView(
                     view: view, caption: colorCaption,
@@ -52,6 +55,30 @@ struct GuessingView: View {
         }
     }
 
+    private var stepper: some View {
+        let place = view.labels.firstIndex { $0.id == session.selectedLabel } ?? 0
+        return HStack(spacing: 6) {
+            step(to: place - 1, icon: "chevron.left", spoken: "Previous name")
+            TradeLabel(text: view.labels[place].text, byline: "\(place + 1) of \(view.labels.count)")
+            step(to: place + 1, icon: "chevron.right", spoken: "Next name")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func step(to place: Int, icon: String, spoken: String) -> some View {
+        let count = view.labels.count
+        return Button {
+            session.select(label: view.labels[(place + count) % count].id)
+        } label: {
+            Image(systemName: icon).font(.headline)
+                .frame(width: 48).frame(maxHeight: .infinity)
+                .background(Palette.card)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(spoken)
+        .accessibilityIdentifier(icon)
+    }
+
     private var chosenName: String {
         view.labels.first { $0.id == session.selectedLabel }.map { "“\($0.text)”" } ?? "it"
     }
@@ -80,7 +107,7 @@ struct GuessingView: View {
                 TradeLabel(
                     text: label.text,
                     byline: session.game.setup.mode == .teams ? nil : "by \(session.name(of: label.author))",
-                    isChosen: isChosen)
+                    isChosen: isChosen, fillsHeight: true)
                 VStack(alignment: .leading, spacing: 5) {
                     HStack(spacing: 6) {
                         Rectangle()

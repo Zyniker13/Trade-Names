@@ -130,6 +130,12 @@ struct SetupView: View {
     }
 
     private func deal() {
+        // "You" fits only the one person at a table of bots.
+        if players.count(where: { $0.kind == .person }) > 1 {
+            for index in players.indices where players[index].name == "You" {
+                players[index].name = "Player \(index + 1)"
+            }
+        }
         let seats =
             mode == .teams
             ? teams.enumerated().map { SeatSetup(name: tidy($0.element, or: "Team \($0.offset + 1)")) }

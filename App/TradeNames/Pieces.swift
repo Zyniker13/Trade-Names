@@ -90,6 +90,7 @@ struct ColorChip: View {
 
 /// The nine colors in their three families.
 struct ShelfView: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let view: SeatView
     var caption: (Int) -> String? = { _ in nil }
     var isChosen: (Int) -> Bool = { _ in false }
@@ -111,7 +112,7 @@ struct ShelfView: View {
         let color = view.colors[place]
         let chip = ColorChip(
             color: color, place: place, caption: caption(place), isChosen: isChosen(place), isDimmed: isDimmed(place)
-        ).frame(minHeight: chipHeight)
+        ).frame(minHeight: sizeClass == .regular ? chipHeight * 1.6 : chipHeight)
         let spoken = ["Color \(shelfLetter(place))", color.point.spokenDescription, caption(place)].compactMap { $0 }
         if let action {
             Button {
@@ -135,6 +136,8 @@ struct TradeLabel: View {
     let text: String
     var byline: String?
     var isChosen = false
+    /// Whether to grow as tall as whatever stands beside it.
+    var fillsHeight = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -146,7 +149,7 @@ struct TradeLabel: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 11)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .leading)
         .background(Palette.label)
         .overlay { Rectangle().strokeBorder(Palette.labelText, lineWidth: isChosen ? 2 : 0).padding(3) }
     }

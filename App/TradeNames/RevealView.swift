@@ -87,7 +87,7 @@ struct PaintCardRow: View {
     }
 
     private var credit: String {
-        let author = "Named by \(session.name(of: entry.author))."
+        let author = "Named by \(author(entry.author))."
         guard showsReaders else { return author }
         if session.game.setup.mode == .teams {
             switch (entry.foundColor.isEmpty, entry.foundRoot.isEmpty) {
@@ -98,6 +98,11 @@ struct PaintCardRow: View {
             }
         }
         return "\(author) Color: \(readers(entry.foundColor)). Name: \(readers(entry.foundRoot))."
+    }
+
+    private func author(_ seat: Int) -> String {
+        let name = session.name(of: seat)
+        return name == "You" ? "you" : name
     }
 
     private func readers(_ seats: [Int]) -> String {

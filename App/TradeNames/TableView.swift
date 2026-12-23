@@ -5,6 +5,7 @@ import TradeNamesTable
 /// The table: one screen for each stage of a round.
 struct TableView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let session: TableSession
     @State private var isLeaving = false
 
@@ -18,7 +19,8 @@ struct TableView: View {
                 Text("Round \(session.game.rounds.count) of \(session.game.setup.rounds)")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Palette.faded)
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, sizeClass == .regular ? 28 : 16)
+            .frame(maxWidth: 1_180)
             stage
         }
         .confirmationDialog("Leave the table?", isPresented: $isLeaving, titleVisibility: .visible) {

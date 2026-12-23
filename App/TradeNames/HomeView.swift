@@ -3,6 +3,7 @@ import TradeNamesCore
 
 struct HomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("sawHowToPlay") private var sawHowToPlay = false
     @State private var sheet: Sheet?
 
@@ -18,49 +19,51 @@ struct HomeView: View {
     ].compactMap { Catalog.ridgway.book.entry(id: $0) }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 24) {
-                Grid(horizontalSpacing: 8, verticalSpacing: 8) {
-                    ForEach(0..<3, id: \.self) { row in
-                        GridRow {
-                            ForEach(window.dropFirst(row * 3).prefix(3)) { entry in
-                                Rectangle().fill(Color(entry.srgb)).frame(height: 84)
-                                    .padding(6).background(Palette.card)
+        GeometryReader { screen in
+            ScrollView {
+                VStack(spacing: 24) {
+                    Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+                        ForEach(0..<3, id: \.self) { row in
+                            GridRow {
+                                ForEach(window.dropFirst(row * 3).prefix(3)) { entry in
+                                    Rectangle().fill(Color(entry.srgb)).frame(height: sizeClass == .regular ? 128 : 84)
+                                        .padding(6).background(Palette.card)
+                                }
                             }
                         }
                     }
-                }
-                .accessibilityHidden(true)
+                    .accessibilityHidden(true)
 
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Trade Names").font(.printed(.largeTitle)).foregroundStyle(Palette.labelText)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Give a color a new name, so good that your rivals can work out what it really is.")
-                        .foregroundStyle(Palette.labelFaded)
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Trade Names").font(.printed(.largeTitle)).foregroundStyle(Palette.labelText)
+                            .accessibilityAddTraits(.isHeader)
+                        Text("Give a color a new name, so good that your rivals can work out what it really is.")
+                            .foregroundStyle(Palette.labelFaded)
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Palette.label)
+
+                    VStack(spacing: 10) {
+                        if model.hasSavedGame {
+                            Button("Resume Game") { model.resume() }.buttonStyle(.primary)
+                                .accessibilityIdentifier("home.resume")
+                            Button("New Game") { sheet = .newGame }.buttonStyle(.secondary)
+                                .accessibilityIdentifier("home.new")
+                        } else {
+                            Button("New Game") { sheet = .newGame }.buttonStyle(.primary)
+                                .accessibilityIdentifier("home.new")
+                        }
+                        Button("How to Play") { sheet = .howToPlay }.buttonStyle(.secondary)
+                            .accessibilityIdentifier("home.how")
+                        Button("Settings and Credits") { sheet = .settings }.buttonStyle(.secondary)
+                            .accessibilityIdentifier("home.settings")
+                    }
                 }
                 .padding(20)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Palette.label)
-
-                VStack(spacing: 10) {
-                    if model.hasSavedGame {
-                        Button("Resume Game") { model.resume() }.buttonStyle(.primary)
-                            .accessibilityIdentifier("home.resume")
-                        Button("New Game") { sheet = .newGame }.buttonStyle(.secondary)
-                            .accessibilityIdentifier("home.new")
-                    } else {
-                        Button("New Game") { sheet = .newGame }.buttonStyle(.primary)
-                            .accessibilityIdentifier("home.new")
-                    }
-                    Button("How to Play") { sheet = .howToPlay }.buttonStyle(.secondary)
-                        .accessibilityIdentifier("home.how")
-                    Button("Settings and Credits") { sheet = .settings }.buttonStyle(.secondary)
-                        .accessibilityIdentifier("home.settings")
-                }
+                .frame(maxWidth: sizeClass == .regular ? 680 : 560)
+                .frame(maxWidth: .infinity, minHeight: screen.size.height)
             }
-            .padding(20)
-            .frame(maxWidth: 560)
-            .frame(maxWidth: .infinity)
         }
         .sheet(item: $sheet) { sheet in
             switch sheet {
