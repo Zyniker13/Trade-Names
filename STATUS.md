@@ -14,7 +14,7 @@
 1. Play it with real people, then change the words that nobody can read.
 2. An interactive tutorial for the first game.
 3. Turn-by-turn play between devices through Game Center.
-4. A real bundle ID, and App Store preparation.
+4. TestFlight builds, then App Store preparation.
 
 ## Known Limits
 
