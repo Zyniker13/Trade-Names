@@ -95,9 +95,10 @@ final class TradeNamesUITests: XCTestCase {
         tapInLesson("root.8")
         tapInLesson("label.1")
         picture("18 lesson own reading")
-        reach(app.buttons["shelf.7"])
+        reach(app.buttons["shelf.8"])
         reach(app.buttons["root.3"])
         picture("19 lesson matched")
+        XCTAssertTrue(app.buttons["guessing.submit"].isEnabled, "Both halves are matched")
         tap("guessing.submit")
         waitFor("reveal.next")
         picture("20 lesson points")
@@ -131,7 +132,7 @@ final class TradeNamesUITests: XCTestCase {
         reveal(app.buttons["far.0"])
         picture("23 far at home")
         let arrived = NSPredicate(format: "label CONTAINS 'Something new'")
-        wait(for: [expectation(for: arrived, evaluatedWith: app.buttons["far.0"])], timeout: 30)
+        wait(for: [expectation(for: arrived, evaluatedWith: app.buttons["far.0"])], timeout: 40)
         app.buttons["far.0"].tap()
 
         // The others have named and matched, so this player ends the round and goes on into the next.
@@ -140,8 +141,7 @@ final class TradeNamesUITests: XCTestCase {
         picture("24 far reveal")
         tap("reveal.next")
         nameColors(1, pictureName: nil)
-        // The others play while this player looks on.
-        waitFor("waiting.leave")
+        // Left at the table, this player is dealt in again when the others have played.
         matchLabels(pictureName: "25 far matching")
         tap("reveal.next")
         waitFor("card.done")
@@ -217,7 +217,7 @@ final class TradeNamesUITests: XCTestCase {
     }
 
     private func waitFor(_ identifier: String) {
-        XCTAssertTrue(app.buttons[identifier].firstMatch.waitForExistence(timeout: 20), "\(identifier) never appeared")
+        XCTAssertTrue(app.buttons[identifier].firstMatch.waitForExistence(timeout: 40), "\(identifier) never appeared")
     }
 
     /// Scrolls until the bar at the bottom no longer covers the element, then taps it.

@@ -30,8 +30,8 @@
             open[index].data = data
             open[index].isPlayersTurn = false
             Task {
-                // Long enough to see the screen that waits.
-                try? await Task.sleep(for: .seconds(4))
+                // Long enough for a slow simulator to show the screen that waits, and less than the tests wait.
+                try? await Task.sleep(for: .seconds(12))
                 try answer(id)
                 didAnswer()
             }
