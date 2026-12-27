@@ -9,20 +9,29 @@ packages:
     path: ..
   ColorBook:
     path: ../Packages/ColorBook
+  AgeCheck:
+    url: https://github.com/BITS-Freeware/bits-age-check
+    exactVersion: 0.2.0
 settings:
   base:
     SWIFT_VERSION: "6.0"
+    # Only for the app. Xcode silences warnings in packages it downloads, and scripts/check.sh covers the ones here.
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
 targets:
   TradeNames:
     type: application
     supportedDestinations: [iOS]
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
     sources:
       - TradeNames
     dependencies:
       - package: TradeNamesPackage
         products: [TradeNamesCore, TradeNamesTable]
       - package: ColorBook
+      - package: AgeCheck
     info:
       path: TradeNames/Info.plist
       properties:
@@ -31,6 +40,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.word-games
+        NSGKFriendListUsageDescription: Lists your Game Center friends, so that you can ask them to play.
         UILaunchScreen:
           UIColorName: Board
         UISupportedInterfaceOrientations:
@@ -46,6 +56,7 @@ targets:
       base:
         # Assigned to the game for good. Never change it.
         PRODUCT_BUNDLE_IDENTIFIER: com.bristleconeit.game058
+        CODE_SIGN_ENTITLEMENTS: $(APP_ENTITLEMENTS)
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: 0.1.0
         CURRENT_PROJECT_VERSION: 1

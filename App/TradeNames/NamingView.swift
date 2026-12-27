@@ -32,6 +32,7 @@ struct NamingView: View {
                 BookNotice(catalog: session.catalog)
             }
         } bottom: {
+            LessonCard(session: session)
             Button(view.secrets.count == 1 ? "Use This Name" : "Use These Names") {
                 try? session.submitNames()
                 model.save()
@@ -115,5 +116,6 @@ struct NamingView: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(isUsed ? .isSelected : [])
         .accessibilityIdentifier("tile.\(word.id)")
+        .lessonTarget(.tile(word.id))
     }
 }

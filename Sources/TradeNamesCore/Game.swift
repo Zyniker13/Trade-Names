@@ -63,13 +63,19 @@ public struct Game: Codable, Hashable, Sendable {
     public var isLastRound: Bool { rounds.count == setup.rounds }
 
     /// Points for each seat over every round that has been revealed.
-    public var scores: [Int] {
+    public var scores: [Int] { scores(after: rounds.count) }
+
+    /// Points for each seat over the first so many rounds, for a player who has not seen the later ones yet.
+    public func scores(after count: Int) -> [Int] {
         var totals = Array(repeating: 0, count: seatCount)
-        for round in rounds where round.isGuessed {
+        for round in rounds.prefix(count) where round.isGuessed {
             for (seat, points) in round.points.enumerated() { totals[seat] += points }
         }
         return totals
     }
+
+    /// How many rounds have been played to the end.
+    public var completedRounds: Int { rounds.count { $0.isGuessed } }
 
     /// The seats with the most points. More than one means a tie.
     public var leaders: [Int] {

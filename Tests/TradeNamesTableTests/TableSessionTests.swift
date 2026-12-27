@@ -29,7 +29,7 @@ import TradeNamesCore
             #expect(session.stage == .guessing(seat: 0))
             #expect(session.view?.labels.count == 3)
             try session.submitGuesses()
-            #expect(session.stage == .reveal)
+            #expect(session.stage == .reveal(round: round))
             try session.nextRound()
             #expect(session.stage == (round == 0 ? .naming(seat: 0) : .paintCard))
         }
@@ -57,7 +57,7 @@ import TradeNamesCore
             session.takeDevice()
             try session.submitGuesses()
         }
-        #expect(session.stage == .reveal)
+        #expect(session.stage == .reveal(round: 0))
     }
 
     @Test func aTeamsReadersAlwaysTakeTheDevice() throws {

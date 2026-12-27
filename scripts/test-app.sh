@@ -21,7 +21,7 @@ mkdir -p .build
 set +e
 xcodebuild test -project App/TradeNames.xcodeproj -scheme TradeNames -destination "id=$DEVICE" \
     -derivedDataPath .build/DerivedData -resultBundlePath "$RESULT" \
-    SWIFT_TREAT_WARNINGS_AS_ERRORS=YES CODE_SIGNING_ALLOWED=NO 2>&1 | tee ".build/$FAMILY.log" |
+    CODE_SIGNING_ALLOWED=NO 2>&1 | tee ".build/$FAMILY.log" |
     grep -E 'error:|warning:|Test Case|Executed|\*\* '
 status=${PIPESTATUS[0]}
 set -e

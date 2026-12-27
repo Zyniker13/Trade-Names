@@ -6,9 +6,11 @@ import TradeNamesTable
 struct RevealView: View {
     @Environment(AppModel.self) private var model
     let session: TableSession
+    /// Counted from zero. In a far game, later rounds may already be under way.
+    let round: Int
 
     private var entries: [PaintCardEntry] {
-        session.game.paintCard(catalog: session.catalog).filter { $0.round == session.game.rounds.count - 1 }
+        session.game.paintCard(catalog: session.catalog).filter { $0.round == round }
     }
 
     var body: some View {
@@ -21,15 +23,27 @@ struct RevealView: View {
                 BookNotice(catalog: session.catalog)
             }
         } trailing: {
-            ScoreList(session: session, roundPoints: session.game.round.points)
+            ScoreList(session: session, roundPoints: session.game.rounds[round].points)
         } bottom: {
-            Button(session.game.isLastRound ? "See the Paint Card" : "Next Round") {
-                try? session.nextRound()
-                model.save()
+            LessonCard(session: session)
+            Button(button) {
+                if session.lesson != nil {
+                    model.finishLesson()
+                } else {
+                    try? session.nextRound()
+                    model.save()
+                }
             }
             .buttonStyle(.primary)
             .accessibilityIdentifier("reveal.next")
         }
+    }
+}
+
+extension RevealView {
+    private var button: String {
+        if session.lesson != nil { return "Open the Shop" }
+        return round + 1 == session.game.setup.rounds ? "See the Paint Card" : "Next Round"
     }
 }
 
@@ -38,7 +52,7 @@ struct ScoreList: View {
     var roundPoints: [Int]?
 
     var body: some View {
-        let scores = session.game.scores
+        let scores = session.scores
         let order = scores.indices.sorted { (-scores[$0], $0) < (-scores[$1], $1) }
         VStack(spacing: 10) {
             SectionTitle("Score")
@@ -146,9 +160,12 @@ struct PaintCardView: View {
                 .buttonStyle(.secondary)
                 .accessibilityIdentifier("card.share")
             }
-            Button("Back to the Shop") { model.leaveTable() }
-                .buttonStyle(.primary)
-                .accessibilityIdentifier("card.done")
+            Button("Back to the Shop") {
+                session.putAway()
+                model.leaveTable()
+            }
+            .buttonStyle(.primary)
+            .accessibilityIdentifier("card.done")
         }
         .onAppear(perform: draw)
     }

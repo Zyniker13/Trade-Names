@@ -12,25 +12,41 @@ struct TableView: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Button("Leave") { isLeaving = true }
-                    .frame(minHeight: 44)
-                    .accessibilityIdentifier("table.leave")
+                // A new player learns the game first.
+                if session.lesson == nil || model.hasFinishedLesson {
+                    Button("Leave") { isLeaving = true }
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("table.leave")
+                }
                 Spacer()
-                Text("Round \(session.game.rounds.count) of \(session.game.setup.rounds)")
+                Text(heading)
+                    .frame(minHeight: 44)
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Palette.faded)
             }
             .padding(.horizontal, sizeClass == .regular ? 28 : 16)
             .frame(maxWidth: 1_180)
-            stage
+            stage.environment(\.lessonTarget, session.lessonStep?.target)
         }
         .confirmationDialog("Leave the table?", isPresented: $isLeaving, titleVisibility: .visible) {
             Button("Leave") { model.leaveTable() }
         } message: {
-            Text(
-                session.game.phase == .finished
-                    ? "The game is over, so its paint card will be put away."
-                    : "The game is saved. A turn you have not finished will start again.")
+            Text(farewell)
         }
+    }
+
+    private var heading: String {
+        if session.lesson != nil { return "Your First Game" }
+        var round = session.game.rounds.count
+        if case .reveal(let shown) = session.stage { round = shown + 1 }
+        return "Round \(round) of \(session.game.setup.rounds)"
+    }
+
+    private var farewell: String {
+        if session.lesson != nil { return "You can play the lesson again from How to Play." }
+        if session.far == nil, session.game.phase == .finished {
+            return "The game is over, so its paint card will be put away."
+        }
+        return "The game is saved. A turn you have not finished will start again."
     }
 
     @ViewBuilder private var stage: some View {
@@ -38,8 +54,9 @@ struct TableView: View {
         case .handOff(let seat): HandOffView(session: session, seat: seat)
         case .naming: if let view = session.view { NamingView(session: session, view: view) }
         case .guessing: if let view = session.view { GuessingView(session: session, view: view) }
-        case .reveal: RevealView(session: session)
+        case .reveal(let round): RevealView(session: session, round: round)
         case .paintCard: PaintCardView(session: session)
+        case .waiting(let seat): WaitingView(session: session, seat: seat)
         }
     }
 }
@@ -78,11 +95,29 @@ struct HandOffView: View {
 /// Two columns where there is room, and one where there is not. The button stays in reach at the bottom.
 struct TurnLayout<Leading: View, Trailing: View, Bottom: View>: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.lessonTarget) private var lessonTarget
     @ViewBuilder let leading: Leading
     @ViewBuilder let trailing: Trailing
     @ViewBuilder let bottom: Bottom
 
     var body: some View {
+        ScrollViewReader { reader in
+            columns.onChange(of: lessonTarget, initial: true) { _, target in
+                guard let target else { return }
+                withAnimation { reader.scrollTo(target, anchor: .center) }
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 8) { bottom }
+                .frame(maxWidth: 560)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity)
+                .background(Palette.board)
+        }
+    }
+
+    private var columns: some View {
         Group {
             if sizeClass == .regular {
                 HStack(alignment: .top, spacing: 32) {
@@ -101,14 +136,6 @@ struct TurnLayout<Leading: View, Trailing: View, Bottom: View>: View {
                     .padding(.vertical, 8)
                 }
             }
-        }
-        .safeAreaInset(edge: .bottom) {
-            VStack(spacing: 8) { bottom }
-                .frame(maxWidth: 560)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .frame(maxWidth: .infinity)
-                .background(Palette.board)
         }
     }
 }

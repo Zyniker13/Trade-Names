@@ -8,3 +8,6 @@ xcuserdata/
 
 # A licensed name book never belongs in this repository. See docs/LICENSED_BOOK.md.
 /App/LicensedBook/
+
+# Signing belongs to whoever builds the app.
+/App/Config/Signing.xcconfig

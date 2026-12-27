@@ -4,7 +4,6 @@ import TradeNamesCore
 struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var sizeClass
-    @AppStorage("sawHowToPlay") private var sawHowToPlay = false
     @State private var sheet: Sheet?
 
     enum Sheet: String, Identifiable {
@@ -59,6 +58,7 @@ struct HomeView: View {
                         Button("Settings and Credits") { sheet = .settings }.buttonStyle(.secondary)
                             .accessibilityIdentifier("home.settings")
                     }
+                    FarSection()
                 }
                 .padding(20)
                 .frame(maxWidth: sizeClass == .regular ? 680 : 560)
@@ -72,16 +72,11 @@ struct HomeView: View {
             case .settings: SettingsView()
             }
         }
-        .onAppear {
-            if !sawHowToPlay && !ProcessInfo.processInfo.arguments.contains("--ui-test") {
-                sawHowToPlay = true
-                sheet = .howToPlay
-            }
-        }
     }
 }
 
 struct HowToPlayView: View {
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
     private let steps: [(title: String, text: String)] = [
@@ -109,6 +104,10 @@ struct HowToPlayView: View {
             "Two teams",
             "One player on each team names three colors, and the rest of that team matches them. The team scores a point for each half it gets right."
         ),
+        (
+            "Far away",
+            "Two to five people can play on their own devices through Game Center. You take turns, and bots can fill the table."
+        ),
     ]
 
     var body: some View {
@@ -122,6 +121,12 @@ struct HowToPlayView: View {
                             Text(step.text).fixedSize(horizontal: false, vertical: true)
                         }
                     }
+                    Button("Play the Lesson Again") {
+                        dismiss()
+                        model.startLesson()
+                    }
+                    .buttonStyle(.secondary)
+                    .accessibilityIdentifier("how.lesson")
                 }
                 .padding(20)
                 .frame(maxWidth: 560, alignment: .leading)

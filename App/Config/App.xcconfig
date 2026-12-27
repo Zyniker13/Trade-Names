@@ -1,0 +1,6 @@
+// A signed build needs the entitlements that Apple grants to this app. The tests build it unsigned, without them. A signed
+// build sets this, with DEVELOPMENT_TEAM, in the git-ignored Config/Signing.xcconfig:
+//   APP_ENTITLEMENTS[sdk=iphoneos*] = Config/iOS.entitlements
+APP_ENTITLEMENTS =
+
+#include? "Signing.xcconfig"
