@@ -26,3 +26,7 @@ Three to eight players share one device, and bots can fill empty seats. The name
 - **Rules and bots, on Linux or a Mac:** `sh scripts/check.sh` runs every check that does not need Xcode.
 - **App, on a Mac:** `bash scripts/test-app.sh iPhone` (or `iPad`) needs Xcode 26 and XcodeGen. It builds the app, plays it in a simulator, and saves a picture of each screen.
 - **Bot games:** `swift run -c release trade-names-sim`.
+
+## Web Pages
+
+This game has no public web page yet. When it gets one, list its address here, for every site that has one, and update every page on the list, release notes included, whenever a release or another change that visitors can see goes public.
