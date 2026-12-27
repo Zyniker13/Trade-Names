@@ -42,10 +42,12 @@ struct GuessingView: View {
                 BookNotice(catalog: session.catalog)
             }
         } bottom: {
+            LessonCard(session: session)
             Button("Hand In Matches") {
                 if session.blankHalves > 0 { isConfirming = true } else { submit() }
             }
             .buttonStyle(.primary)
+            .disabled(!session.canSubmitGuesses)
             .accessibilityIdentifier("guessing.submit")
         }
         .confirmationDialog("Some matches are blank.", isPresented: $isConfirming, titleVisibility: .visible) {
@@ -129,5 +131,6 @@ struct GuessingView: View {
         .accessibilityLabel("\(label.text). \(color). \(root).")
         .accessibilityAddTraits(isChosen ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier("label.\(label.id)")
+        .lessonTarget(.label(label.id))
     }
 }

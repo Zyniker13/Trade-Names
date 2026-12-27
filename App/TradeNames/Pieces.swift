@@ -1,6 +1,7 @@
 import ColorBook
 import SwiftUI
 import TradeNamesCore
+import TradeNamesTable
 
 /// Lays views out in rows, like words on a page.
 struct FlowLayout: Layout {
@@ -125,6 +126,7 @@ struct ShelfView: View {
             .accessibilityLabel(spoken.joined(separator: ", "))
             .accessibilityAddTraits(isChosen(place) ? .isSelected : [])
             .accessibilityIdentifier("shelf.\(place)")
+            .lessonTarget(.color(place))
         } else {
             chip.accessibilityElement(children: .ignore).accessibilityLabel(spoken.joined(separator: ", "))
         }
@@ -194,6 +196,7 @@ struct RootSlips: View {
                 .accessibilityHint(view.roots[root].gloss)
                 .accessibilityAddTraits(isChosen(root) ? .isSelected : [])
                 .accessibilityIdentifier("root.\(root)")
+                .lessonTarget(.root(root))
             }
         }
     }

@@ -47,10 +47,7 @@ final class TradeNamesUITests: XCTestCase {
         nameColors(3, pictureName: "09 team naming")
         waitFor("handoff.ready")
 
-        tap("table.leave")
-        let leave = app.buttons.matching(NSPredicate(format: "label == 'Leave' AND identifier != 'table.leave'"))
-        XCTAssertTrue(leave.firstMatch.waitForExistence(timeout: 10))
-        leave.firstMatch.tap()
+        leaveTheTable()
         tap("home.resume")
 
         tap("handoff.ready")
@@ -74,7 +71,104 @@ final class TradeNamesUITests: XCTestCase {
         picture("13 settings")
     }
 
+    /// The lesson scrolls to what it asks for, so nothing here scrolls until the player reads a name alone.
+    func testANewPlayerLearnsTheGame() {
+        app.launchArguments += ["--new-player"]
+        app.launch()
+        waitFor("lesson.next")
+        XCTAssertFalse(app.buttons["table.leave"].exists, "The first lesson can't be skipped")
+        picture("14 lesson secret")
+        tap("lesson.next")
+        for word in ["Tusk", "Gunpowder"] {
+            if word == "Tusk" {
+                settle(word)
+                picture("15 lesson word")
+            }
+            tapInLesson(word)
+        }
+        tap("naming.submit")
+        settle("shelf.1")
+        picture("16 lesson color")
+        tapInLesson("shelf.1")
+        settle("root.8")
+        picture("17 lesson name")
+        tapInLesson("root.8")
+        tapInLesson("label.1")
+        picture("18 lesson own reading")
+        reach(app.buttons["shelf.7"])
+        reach(app.buttons["root.3"])
+        picture("19 lesson matched")
+        tap("guessing.submit")
+        waitFor("reveal.next")
+        picture("20 lesson points")
+        tap("reveal.next")
+        waitFor("home.new")
+
+        // It can be played again, and left.
+        tap("home.how")
+        waitFor("how.done")
+        app.swipeUp()
+        app.swipeUp()
+        tap("how.lesson")
+        waitFor("lesson.next")
+        leaveTheTable()
+        waitFor("home.new")
+    }
+
+    func testAGameWithFriendsFarAway() {
+        app.launchArguments += ["--far"]
+        app.launch()
+        reach(app.buttons["far.new"])
+        settle("far.begin")
+        app.steppers["far.people"].buttons.element(boundBy: 1).tap()
+        reach(app.buttons["far.friend.alice"])
+        picture("21 far setup")
+        tap("far.begin")
+        nameColors(1, pictureName: nil)
+        waitFor("waiting.leave")
+        picture("22 far waiting")
+        tap("waiting.leave")
+        reveal(app.buttons["far.0"])
+        picture("23 far at home")
+        let arrived = NSPredicate(format: "label CONTAINS 'Something new'")
+        wait(for: [expectation(for: arrived, evaluatedWith: app.buttons["far.0"])], timeout: 30)
+        app.buttons["far.0"].tap()
+
+        // The others have named and matched, so this player ends the round and goes on into the next.
+        matchLabels(pictureName: nil)
+        waitFor("reveal.next")
+        picture("24 far reveal")
+        tap("reveal.next")
+        nameColors(1, pictureName: nil)
+        // The others play while this player looks on.
+        waitFor("waiting.leave")
+        matchLabels(pictureName: "25 far matching")
+        tap("reveal.next")
+        waitFor("card.done")
+        picture("26 far paint card")
+        tap("card.done")
+        waitFor("home.new")
+        XCTAssertFalse(app.buttons["far.0"].exists, "A finished game that was put away is gone")
+    }
+
     // MARK: - Steps
+
+    /// Taps what the lesson points at, once it has been scrolled into reach.
+    private func tapInLesson(_ identifier: String) {
+        settle(identifier)
+        let button = app.buttons[identifier].firstMatch
+        let bar = app.staticTexts["lesson.text"].firstMatch
+        XCTAssertLessThan(button.frame.maxY, bar.frame.minY, "\(identifier) is behind the lesson's card")
+        XCTAssertTrue(button.isHittable, "\(identifier) is out of reach")
+        button.tap()
+    }
+
+    private func leaveTheTable() {
+        tap("table.leave")
+        let leave = app.buttons.matching(NSPredicate(format: "label == 'Leave' AND identifier != 'table.leave'"))
+        XCTAssertTrue(leave.firstMatch.waitForExistence(timeout: 10))
+        leave.firstMatch.tap()
+    }
 
     /// One person at the table never has to pass the device, so the hand-off may not appear.
     private func takeDevice() {
@@ -128,12 +222,18 @@ final class TradeNamesUITests: XCTestCase {
 
     /// Scrolls until the bar at the bottom no longer covers the element, then taps it.
     private func reach(_ element: XCUIElement) {
+        reveal(element)
+        element.tap()
+    }
+
+    private func reveal(_ element: XCUIElement) {
         XCTAssertTrue(element.waitForExistence(timeout: 10))
-        let bar = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.submit'")).firstMatch
-        for _ in 0..<6 where !element.isHittable || element.frame.maxY > bar.frame.minY - 10 {
+        let lesson = app.staticTexts["lesson.text"].firstMatch
+        let button = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.submit'")).firstMatch
+        let bar = lesson.exists ? lesson : button
+        for _ in 0..<6 where !element.isHittable || (bar.exists && element.frame.maxY > bar.frame.minY - 10) {
             app.swipeUp(velocity: .slow)
         }
-        element.tap()
     }
 
     private func picture(_ name: String) {
