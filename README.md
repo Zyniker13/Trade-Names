@@ -29,4 +29,4 @@ Three to eight players share one device, and bots can fill empty seats. The name
 
 ## Web Pages
 
-This game has no public web page yet. When it gets one, list its address here, for every site that has one, and update every page on the list, release notes included, whenever a release or another change that visitors can see goes public.
+This game has no public web page yet. When it gets one, list its address here (one line for each site that has a page). Update every page on the list whenever a release or another change that visitors can see goes public. That includes its release notes.
